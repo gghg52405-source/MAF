@@ -21,16 +21,25 @@ class MyApp extends StatelessWidget {
           foregroundColor: Colors.grey,
           elevation: 0,
         ),
-        // ប្រើ Column ដើម្បីតម្រៀបប្រអប់ពីលើចុះក្រោម
         body: Column(
           children: [
-            // ជួរទី ១: ពណ៌ក្រហម (flex: 3 គឺមានទំហំធំជាងគេ ៣ ដង)
+            
             Expanded(
               flex: 3,
-              child: Container(color: Colors.redAccent),
+              child: Container(
+                color: Colors.redAccent,
+                width: double.infinity,
+                
+                child: Center(
+                  child: Image.network(
+                    'https://www.shutterstock.com/image-photo/sun-sets-behind-mountain-ranges-600nw-2479236003.jpg', // អាសយដ្ឋានរូបភាព
+                    width: 400,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
             ),
             
-            // ជួរទី ២: បែងចែកជា ២ ប្រអប់ស្មើគ្នា (ស្វាយ និង បៃតងចាស់)
             Expanded(
               flex: 1,
               child: Row(
@@ -41,13 +50,11 @@ class MyApp extends StatelessWidget {
               ),
             ),
 
-            // ជួរទី ៣: ពណ៌លឿង
             Expanded(
               flex: 1,
               child: Container(color: Colors.yellowAccent),
             ),
 
-            // ជួរទី ៤: បែងចែកជា ២ (ខៀវខ្ចី ធំជាង ផ្កាឈូក ២ ដង)
             Expanded(
               flex: 1,
               child: Row(
@@ -58,7 +65,6 @@ class MyApp extends StatelessWidget {
               ),
             ),
 
-            // ជួរទី ៥: ពណ៌បៃតង
             Expanded(
               flex: 1,
               child: Container(color: Colors.green),
